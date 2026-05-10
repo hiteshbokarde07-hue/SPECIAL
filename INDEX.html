@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, My 🦚✨</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cormorant+Upright:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ivory:   #fdf6ee;
+    --cream:   #f7ede0;
+    --blush:   #f2c4c4;
+    --rose:    #c8637a;
+    --deep:    #8b2a42;
+    --gold:    #c9a84c;
+    --gold-lt: #e8d08a;
+    --sage:    #7a9e7e;
+    --teal:    #2d7a72;
+    --ink:     #1c1208;
+    --warm:    #3d2010;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ivory);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23c8637a' opacity='0.7'/%3E%3C/svg%3E") 10 10, auto;
+  }
+
+  /* ═══════════════════════════════
+     LANDING
+  ═══════════════════════════════ */
+  #landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 15% 85%, rgba(200,99,122,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 15%, rgba(201,168,76,0.10) 0%, transparent 50%),
+      linear-gradient(160deg, #fdf6ee 0%, #f7ede0 60%, #f0ddd0 100%);
+  }
+
+  /* SVG rose ornament top */
+  .corner-rose {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.18;
+  }
+  .corner-rose.tl { top: -20px; left: -20px; transform: rotate(0deg); width: 280px; }
+  .corner-rose.br { bottom: -20px; right: -20px; transform: rotate(180deg); width: 280px; }
+  .corner-rose.tr { top: -20px; right: -20px; transform: scaleX(-1); width: 200px; opacity: 0.12; }
+
+  /* Gold border frame */
+  .frame {
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(201,168,76,0.28);
+    pointer-events: none;
+  }
+  .frame::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(201,168,76,0.12);
+  }
+
+  /* Corner ornaments */
+  .frame-corner {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.55;
+  }
+  .fc-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .fc-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+  .fc-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+  .fc-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  /* Petals bg */
+  .bg-petal {
+    position: absolute;
+    border-radius: 60% 40% 60% 40%;
+    background: radial-gradient(ellipse, rgba(200,99,122,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .landing-inner {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 3rem 2rem;
+    max-width: 560px;
+  }
+
+  .land-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.6rem;
+    opacity: 0;
+    animation: riseIn 1s ease 0.3s forwards;
+  }
+
+  .land-rose-icon {
+    font-size: 4.5rem;
+    display: block;
+    margin-bottom: 1.2rem;
+    animation: riseIn 1s ease 0.5s forwards, sway 4s ease-in-out 1.5s infinite;
+    opacity: 0;
+    filter: drop-shadow(0 4px 18px rgba(200,99,122,0.35));
+  }
+  @keyframes sway {
+    0%,100% { transform: rotate(-4deg) scale(1); }
+    50% { transform: rotate(4deg) scale(1.05); }
+  }
+
+  .land-title {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    color: var(--warm);
+    line-height: 1.25;
+    margin-bottom: 0.6rem;
+    opacity: 0;
+    animation: riseIn 1s ease 0.7s forwards;
+    text-shadow: 0 2px 12px rgba(139,42,66,0.12);
+  }
+  .land-title em {
+    color: var(--rose);
+    font-style: italic;
+    display: block;
+  }
+
+  .land-sub {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: rgba(61,32,16,0.5);
+    font-style: italic;
+    line-height: 1.7;
+    margin-bottom: 2.8rem;
+    opacity: 0;
+    animation: riseIn 1s ease 0.9s forwards;
+  }
+
+  .open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: linear-gradient(135deg, var(--deep) 0%, var(--rose) 100%);
+    color: var(--ivory);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    letter-spacing: 0.12em;
+    padding: 0.95rem 2.6rem;
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(139,42,66,0.3), 0 2px 8px rgba(139,42,66,0.2);
+    transition: all 0.35s ease;
+    opacity: 0;
+    animation: riseIn 1s ease 1.1s forwards;
+    position: relative;
+    overflow: hidden;
+  }
+  .open-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    border-radius: inherit;
+  }
+  .open-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 14px 40px rgba(139,42,66,0.35), 0 4px 12px rgba(139,42,66,0.2);
+  }
+
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Floating rose petals on landing */
+  .land-petal {
+    position: absolute;
+    font-size: 1.2rem;
+    pointer-events: none;
+    animation: landPetalFloat linear infinite;
+    opacity: 0;
+  }
+  @keyframes landPetalFloat {
+    0%   { opacity: 0; transform: translateY(-10px) rotate(0deg); }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.4; }
+    100% { opacity: 0; transform: translateY(100vh) rotate(var(--rot)); }
+  }
+
+  /* ═══════════════════════════════
+     SURPRISE PAGE
+  ═══════════════════════════════ */
+  #surprise {
+    display: none;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 10% 90%, rgba(200,99,122,0.13) 0%, transparent 55%),
+      radial-gradient(ellipse at 90% 10%, rgba(201,168,76,0.10) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 50%, rgba(122,158,126,0.06) 0%, transparent 60%),
+      linear-gradient(150deg, #fdf8f2 0%, #f7ede0 50%, #f2e2d5 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .surp-frame {
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(201,168,76,0.22);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Decorative rose SVG watermark */
+  .surp-watermark {
+    position: absolute;
+    opacity: 0.055;
+    pointer-events: none;
+  }
+  .surp-watermark.a { bottom: -60px; right: -60px; width: 380px; transform: rotate(15deg); }
+  .surp-watermark.b { top: -60px; left: -60px; width: 300px; transform: rotate(-20deg); }
+
+  .surp-inner {
+    position: relative;
+    z-index: 5;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+  }
+
+  /* Gold ornamental divider */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 auto 2.2rem;
+    max-width: 320px;
+    opacity: 0;
+    animation: riseIn 0.8s ease var(--d, 0.2s) forwards;
+  }
+  .orn-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .orn-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px rgba(201,168,76,0.4);
+  }
+
+  .surp-kicker {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: riseIn 0.8s ease 0.3s forwards;
+  }
+
+  .surp-title {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    color: var(--warm);
+    line-height: 1.15;
+    margin-bottom: 0.4rem;
+    opacity: 0;
+    animation: riseIn 0.9s ease 0.5s forwards;
+    text-shadow: 0 3px 20px rgba(139,42,66,0.1);
+  }
+
+  .surp-name {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--rose);
+    font-style: italic;
+    display: block;
+    margin-bottom: 0.3rem;
+    opacity: 0;
+    animation: riseIn 0.9s ease 0.7s forwards;
+    letter-spacing: 0.04em;
+  }
+
+  .surp-rose {
+    font-size: 3rem;
+    display: block;
+    margin: 0.5rem auto 2rem;
+    opacity: 0;
+    animation: riseIn 0.8s ease 0.9s forwards, rosePulse 3s ease-in-out 1.8s infinite;
+    filter: drop-shadow(0 4px 16px rgba(200,99,122,0.4));
+  }
+  @keyframes rosePulse {
+    0%,100% { transform: scale(1) rotate(-3deg); }
+    50% { transform: scale(1.08) rotate(3deg); }
+  }
+
+  /* Message scroll */
+  .scroll-card {
+    position: relative;
+    background: linear-gradient(150deg, rgba(253,246,238,0.9), rgba(247,237,224,0.95));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 4px;
+    padding: 3rem 2.5rem;
+    margin: 0 0 2.5rem;
+    box-shadow:
+      0 4px 30px rgba(139,42,66,0.08),
+      0 1px 0 rgba(255,255,255,0.9) inset,
+      0 -1px 0 rgba(200,99,122,0.06) inset;
+    opacity: 0;
+    animation: riseIn 1s ease 1s forwards;
+  }
+  .scroll-card::before,
+  .scroll-card::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 10px;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.08), transparent);
+  }
+  .scroll-card::before { top: 0; border-radius: 4px 4px 0 0; }
+  .scroll-card::after { bottom: 0; transform: rotate(180deg); border-radius: 0 0 4px 4px; }
+
+  /* Gold corner flourishes */
+  .card-corner {
+    position: absolute;
+    width: 24px; height: 24px;
+    opacity: 0.5;
+  }
+  .card-corner svg { width: 100%; height: 100%; }
+  .cc-tl { top: 8px; left: 8px; }
+  .cc-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+  .cc-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+  .cc-br { bottom: 8px; right: 8px; transform: scale(-1); }
+
+  .scroll-text {
+    font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+    color: var(--warm);
+    line-height: 2;
+    font-style: italic;
+    font-weight: 300;
+  }
+  .scroll-text strong {
+    color: var(--rose);
+    font-weight: 400;
+    font-style: normal;
+  }
+  .scroll-text .highlight {
+    background: linear-gradient(to right, var(--rose), var(--deep));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  /* Why I love you */
+  .love-section {
+    margin: 1rem 0 3rem;
+    opacity: 0;
+    animation: riseIn 1s ease 1.3s forwards;
+  }
+  .love-title {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.6rem;
+    color: var(--warm);
+    margin-bottom: 0.3rem;
+  }
+  .love-subtitle {
+    font-style: italic;
+    color: rgba(61,32,16,0.45);
+    font-size: 0.95rem;
+    margin-bottom: 1.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  .love-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem;
+  }
+  .love-card {
+    background: linear-gradient(135deg, rgba(253,246,238,0.95), rgba(247,237,224,0.9));
+    border: 1px solid rgba(201,168,76,0.22);
+    border-radius: 3px;
+    padding: 1.6rem 1.2rem;
+    position: relative;
+    transition: all 0.35s ease;
+    overflow: hidden;
+  }
+  .love-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--rose), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .love-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(139,42,66,0.12);
+    border-color: rgba(200,99,122,0.35);
+  }
+  .love-card:hover::before { transform: scaleX(1); }
+
+  .love-icon {
+    font-size: 1.9rem;
+    display: block;
+    margin-bottom: 0.8rem;
+    filter: drop-shadow(0 2px 6px rgba(200,99,122,0.25));
+  }
+  .love-text {
+    font-size: 0.92rem;
+    color: var(--warm);
+    line-height: 1.65;
+    font-style: italic;
+    opacity: 0.85;
+  }
+
+  /* Final vow */
+  .final-vow {
+    margin: 2.5rem 0 1rem;
+    opacity: 0;
+    animation: riseIn 1s ease 1.6s forwards;
+  }
+  .vow-quote {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: var(--warm);
+    line-height: 1.4;
+    margin-bottom: 1rem;
+  }
+  .vow-quote em { color: var(--rose); }
+
+  .vow-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem auto;
+    max-width: 260px;
+  }
+  .vd-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.5), transparent);
+  }
+  .vd-rose { font-size: 1.2rem; filter: drop-shadow(0 2px 8px rgba(200,99,122,0.4)); }
+
+  .signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(61,32,16,0.45);
+    font-style: italic;
+    letter-spacing: 0.12em;
+  }
+  .signature span {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  /* Confetti hearts burst */
+  .confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .conf-piece {
+    position: absolute;
+    font-size: 1.4rem;
+    animation: confFall linear forwards;
+    opacity: 0;
+  }
+  @keyframes confFall {
+    0%   { opacity: 1; transform: translate(0,0) rotate(0deg) scale(0.5); }
+    20%  { opacity: 1; transform: translate(var(--mx), var(--my1)) rotate(60deg) scale(1.1); }
+    100% { opacity: 0; transform: translate(var(--ex), var(--ey)) rotate(var(--er)) scale(0.6); }
+  }
+
+  /* Falling rose petals */
+  .falling-petal {
+    position: fixed;
+    font-size: 1.1rem;
+    pointer-events: none;
+    z-index: 10;
+    animation: fallDown linear forwards;
+    opacity: 0;
+  }
+  @keyframes fallDown {
+    0%   { opacity: 0; top: -30px; }
+    5%   { opacity: 0.8; }
+    90%  { opacity: 0.5; }
+    100% { opacity: 0; top: 110vh; transform: translateX(var(--drift)) rotate(var(--finalRot)); }
+  }
+
+  @media (max-width: 480px) {
+    .love-grid { grid-template-columns: 1fr 1fr; }
+    .scroll-card { padding: 2rem 1.4rem; }
+    .surp-inner { padding: 3rem 1.2rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="confetti-layer" id="confettiLayer"></div>
+
+<!-- ══════════ LANDING ══════════ -->
+<section id="landing">
+  <!-- Background petals -->
+  <div class="bg-petal" style="width:420px;height:420px;top:-100px;right:-80px;"></div>
+  <div class="bg-petal" style="width:300px;height:300px;bottom:-80px;left:-60px;"></div>
+
+  <!-- Gold frame -->
+  <div class="frame">
+    <div class="frame-corner fc-tl"></div>
+    <div class="frame-corner fc-tr"></div>
+    <div class="frame-corner fc-bl"></div>
+    <div class="frame-corner fc-br"></div>
+  </div>
+
+  <!-- Rose SVG corners -->
+  <svg class="corner-rose tl" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M30 270 C 30 180, 60 120, 150 80 C 90 130, 80 190, 100 250" stroke="#c8637a" stroke-width="1.5" fill="none"/>
+    <path d="M150 80 C 170 40, 220 20, 270 30 C 240 60, 200 80, 150 80Z" fill="#c8637a" opacity="0.3"/>
+    <path d="M150 80 C 120 50, 80 60, 60 90 C 90 85, 130 80, 150 80Z" fill="#c8637a" opacity="0.25"/>
+    <circle cx="148" cy="82" r="12" fill="#c8637a" opacity="0.4"/>
+    <path d="M100 250 C 80 240, 50 210, 30 270" stroke="#7a9e7e" stroke-width="1.2" fill="none"/>
+    <path d="M60 220 C 55 210, 65 200, 72 215Z" fill="#7a9e7e" opacity="0.4"/>
+    <path d="M85 240 C 80 228, 92 220, 96 236Z" fill="#7a9e7e" opacity="0.35"/>
+  </svg>
+
+  <svg class="corner-rose br" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M30 270 C 30 180, 60 120, 150 80 C 90 130, 80 190, 100 250" stroke="#c8637a" stroke-width="1.5" fill="none"/>
+    <path d="M150 80 C 170 40, 220 20, 270 30 C 240 60, 200 80, 150 80Z" fill="#c8637a" opacity="0.3"/>
+    <path d="M150 80 C 120 50, 80 60, 60 90 C 90 85, 130 80, 150 80Z" fill="#c8637a" opacity="0.25"/>
+    <circle cx="148" cy="82" r="12" fill="#c8637a" opacity="0.4"/>
+    <path d="M100 250 C 80 240, 50 210, 30 270" stroke="#7a9e7e" stroke-width="1.2" fill="none"/>
+  </svg>
+
+  <!-- Floating petals -->
+  <div id="landPetals"></div>
+
+  <div class="landing-inner">
+    <p class="land-eyebrow">A message from the heart</p>
+    <span class="land-rose-icon">🌹</span>
+    <h1 class="land-title">
+      Something tender<br>
+      <em>awaits you inside…</em>
+    </h1>
+    <p class="land-sub">
+      Made with roses, care,<br>and a heart that is entirely yours.
+    </p>
+    <button class="open-btn" onclick="openSurprise()">
+      <span>🌹</span>
+      <span>Open your gift</span>
+      <span>🌹</span>
+    </button>
+  </div>
+</section>
+
+<!-- ══════════ SURPRISE ══════════ -->
+<section id="surprise">
+
+  <div class="surp-frame"></div>
+
+  <!-- Watermark roses -->
+  <svg class="surp-watermark a" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <path d="M200 50 C 200 50, 280 100, 300 200 C 320 300, 250 370, 200 380 C 150 370, 80 300, 100 200 C 120 100, 200 50, 200 50Z" fill="#c8637a"/>
+    <path d="M200 80 C 200 80, 260 120, 275 200 C 290 280, 240 340, 200 350 C 160 340, 110 280, 125 200 C 140 120, 200 80, 200 80Z" fill="#fdf6ee"/>
+    <circle cx="200" cy="200" r="40" fill="#c8637a" opacity="0.5"/>
+  </svg>
+  <svg class="surp-watermark b" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <path d="M200 50 C 200 50, 280 100, 300 200 C 320 300, 250 370, 200 380 C 150 370, 80 300, 100 200 C 120 100, 200 50, 200 50Z" fill="#c8637a"/>
+    <path d="M200 80 C 200 80, 260 120, 275 200 C 290 280, 240 340, 200 350 C 160 340, 110 280, 125 200 C 140 120, 200 80, 200 80Z" fill="#fdf6ee"/>
+    <circle cx="200" cy="200" r="40" fill="#c8637a" opacity="0.5"/>
+  </svg>
+
+  <div id="fallingPetals"></div>
+
+  <div class="surp-inner">
+
+    <p class="surp-kicker">— With all my love —</p>
+
+    <h1 class="surp-title">For you,</h1>
+    <span class="surp-name">🦚✨ My Love</span>
+
+    <span class="surp-rose">🌹</span>
+
+    <div class="ornament" style="--d:1s">
+      <div class="orn-line"></div>
+      <div class="orn-diamond"></div>
+      <div class="orn-line"></div>
+    </div>
+
+    <!-- The letter -->
+    <div class="scroll-card">
+      <div class="card-corner cc-tl">
+        <svg viewBox="0 0 24 24"><path d="M2 2 L8 2 L8 4 L4 4 L4 8 L2 8 Z" fill="#c9a84c"/></svg>
+      </div>
+      <div class="card-corner cc-tr">
+        <svg viewBox="0 0 24 24"><path d="M2 2 L8 2 L8 4 L4 4 L4 8 L2 8 Z" fill="#c9a84c"/></svg>
+      </div>
+      <div class="card-corner cc-bl">
+        <svg viewBox="0 0 24 24"><path d="M2 2 L8 2 L8 4 L4 4 L4 8 L2 8 Z" fill="#c9a84c"/></svg>
+      </div>
+      <div class="card-corner cc-br">
+        <svg viewBox="0 0 24 24"><path d="M2 2 L8 2 L8 4 L4 4 L4 8 L2 8 Z" fill="#c9a84c"/></svg>
+      </div>
+
+      <p class="scroll-text">
+        My dearest 🦚✨,<br><br>
+        I made this — just for you — because some feelings are too 
+        <strong>beautiful</strong> to stay locked inside a heart.<br><br>
+        Every time I see you, I am reminded of how <span class="highlight">rare and wonderful</span> 
+        you truly are. You are the kind of person who makes the whole world feel softer, 
+        warmer, and more alive.<br><br>
+        I want you to know that my love for you is not a passing thing — 
+        it is <strong>patient, deep, and endlessly certain.</strong><br><br>
+        You are my favourite rose in every garden. 🌹
+      </p>
+    </div>
+
+    <!-- Reasons -->
+    <div class="love-section">
+      <h2 class="love-title">Why I adore you…</h2>
+      <p class="love-subtitle">a few of a thousand reasons</p>
+      <div class="love-grid">
+        <div class="love-card">
+          <span class="love-icon">🌹</span>
+          <p class="love-text">Your grace in everything you do leaves me breathless</p>
+        </div>
+        <div class="love-card">
+          <span class="love-icon">✨</span>
+          <p class="love-text">The way you shine — even on ordinary days — is extraordinary</p>
+        </div>
+        <div class="love-card">
+          <span class="love-icon">🕊️</span>
+          <p class="love-text">Your kindness is a quiet, steady kind of magic</p>
+        </div>
+        <div class="love-card">
+          <span class="love-icon">🪷</span>
+          <p class="love-text">You are elegant, rare, and entirely irreplaceable</p>
+        </div>
+        <div class="love-card">
+          <span class="love-icon">💌</span>
+          <p class="love-text">Even your smallest words find a home in my heart</p>
+        </div>
+        <div class="love-card">
+          <span class="love-icon">🌿</span>
+          <p class="love-text">With you, I am a better, fuller version of myself</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vow -->
+    <div class="final-vow">
+      <div class="ornament" style="--d:0s">
+        <div class="orn-line"></div>
+        <div class="orn-diamond"></div>
+        <div class="orn-line"></div>
+      </div>
+      <p class="vow-quote">
+        I choose you today,<br>
+        <em>and every day after this.</em>
+      </p>
+      <div class="vow-divider">
+        <div class="vd-line"></div>
+        <span class="vd-rose">🌹</span>
+        <div class="vd-line"></div>
+      </div>
+      <p class="signature">Yours, with love — <span>always ✦</span></p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+/* ─── Landing petals ─── */
+(function() {
+  const wrap = document.getElementById('landPetals');
+  const icons = ['🌸','🌺','🍃','✿'];
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('div');
+    p.className = 'land-petal';
+    const dur = 8 + Math.random()*8;
+    const rot = -200 + Math.random()*400;
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      animation-duration:${dur}s;
+      animation-delay:${Math.random()*8}s;
+      --rot:${rot}deg;
+    `;
+    p.textContent = icons[Math.floor(Math.random()*icons.length)];
+    wrap.appendChild(p);
+  }
+})();
+
+/* ─── Open surprise ─── */
+function openSurprise() {
+  const landing = document.getElementById('landing');
+  const surprise = document.getElementById('surprise');
+
+  landing.style.transition = 'opacity 0.9s ease';
+  landing.style.opacity = '0';
+  landing.style.pointerEvents = 'none';
+
+  setTimeout(() => {
+    landing.style.display = 'none';
+    surprise.style.display = 'block';
+    surprise.style.opacity = '0';
+    surprise.style.transition = 'opacity 1.1s ease';
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        surprise.style.opacity = '1';
+        setTimeout(() => {
+          burstConfetti(28);
+          startFallingPetals();
+        }, 500);
+      });
+    });
+    window.scrollTo(0, 0);
+  }, 900);
+}
+
+/* ─── Confetti burst ─── */
+function burstConfetti(n) {
+  const layer = document.getElementById('confettiLayer');
+  const icons = ['🌹','💕','✨','🌸','💗','❤️','🪷','🌺','💝'];
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div');
+    c.className = 'conf-piece';
+    const angle = (360 / n) * i + (Math.random()-0.5)*20;
+    const rad = angle * Math.PI / 180;
+    const dist = 140 + Math.random()*220;
+    const ex = Math.cos(rad)*dist + (Math.random()-0.5)*60;
+    const ey = Math.sin(rad)*dist - 60 + (Math.random()-0.5)*80;
+    const mx = ex * 0.4;
+    const my1 = -80 - Math.random()*60;
+    c.style.cssText = `
+      left:${cx}px; top:${cy}px;
+      --mx:${mx}px; --my1:${my1}px;
+      --ex:${ex}px; --ey:${ey}px;
+      --er:${-180+Math.random()*360}deg;
+      animation-duration:${2+Math.random()*1.5}s;
+      animation-delay:${Math.random()*0.4}s;
+    `;
+    c.textContent = icons[Math.floor(Math.random()*icons.length)];
+    layer.appendChild(c);
+    setTimeout(() => c.remove(), 4500);
+  }
+}
+
+/* ─── Falling petals ─── */
+function startFallingPetals() {
+  const wrap = document.getElementById('fallingPetals');
+  const icons = ['🌹','🌸','🌺','🍃','🪷'];
+  let count = 0;
+  const iv = setInterval(() => {
+    if (count++ > 35) { clearInterval(iv); return; }
+    const p = document.createElement('div');
+    p.className = 'falling-petal';
+    const dur = 5 + Math.random()*5;
+    const drift = (-100 + Math.random()*200) + 'px';
+    const finalRot = (-360 + Math.random()*720) + 'deg';
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      --drift:${drift}; --finalRot:${finalRot};
+      animation-duration:${dur}s;
+      animation-delay:${Math.random()*4}s;
+    `;
+    p.textContent = icons[Math.floor(Math.random()*icons.length)];
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), (dur + 5)*1000);
+  }, 400);
+}
+
+/* ─── Cursor rose sparkle ─── */
+const sparkStyle = document.createElement('style');
+sparkStyle.textContent = `@keyframes sparkRose { 0%{opacity:0.9;transform:translate(-50%,-50%) scale(1)} 100%{opacity:0;transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) scale(0.3)} }`;
+document.head.appendChild(sparkStyle);
+
+document.addEventListener('mousemove', e => {
+  if (Math.random() > 0.91) {
+    const sp = document.createElement('div');
+    const items = ['✿','·','✦','❀','◦'];
+    const colors = ['#c8637a','#c9a84c','#8b2a42','#7a9e7e'];
+    const sx = (-20+Math.random()*40)+'px';
+    const sy = (-20+Math.random()*40)+'px';
+    sp.style.cssText = `
+      position:fixed; left:${e.clientX}px; top:${e.clientY}px;
+      font-size:${0.6+Math.random()*0.5}rem;
+      color:${colors[Math.floor(Math.random()*colors.length)]};
+      pointer-events:none; z-index:9999;
+      animation: sparkRose 0.9s ease forwards;
+      --sx:${sx}; --sy:${sy};
+    `;
+    sp.textContent = items[Math.floor(Math.random()*items.length)];
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 1000);
+  }
+});
+</script>
+</body>
+</html>
